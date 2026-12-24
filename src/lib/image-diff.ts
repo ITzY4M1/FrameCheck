@@ -39,8 +39,8 @@ export async function createImageDiff(
   const height = Math.max(before.naturalHeight, after.naturalHeight);
   const totalPixels = width * height;
 
-  if (!width || !height || totalPixels > 40_000_000) {
-    throw new Error("These images are too large to compare safely in this browser.");
+  if (!width || !height || totalPixels > 16_000_000) {
+    throw new Error("These images are too large to compare safely in this browser. Try smaller screenshots.");
   }
 
   const beforeCanvas = document.createElement("canvas");
