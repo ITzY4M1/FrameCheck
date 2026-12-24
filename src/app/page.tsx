@@ -231,7 +231,14 @@ export default function Home() {
       return;
     }
 
-    const url = URL.createObjectURL(file);
+    let url: string;
+    try {
+      url = await prepareImageFile(file);
+    } catch (reason) {
+      setError(reason instanceof Error ? reason.message : "This image format could not be opened.");
+      return;
+    }
+
     if (side === "before") {
       if (beforeUrl) URL.revokeObjectURL(beforeUrl);
       setBeforeFile(file);
