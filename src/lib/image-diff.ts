@@ -59,8 +59,8 @@ export async function createImageDiff(
   afterContext.fillStyle = "#ffffff";
   beforeContext.fillRect(0, 0, width, height);
   afterContext.fillRect(0, 0, width, height);
-  beforeContext.drawImage(before, 0, 0, width, height);
-  afterContext.drawImage(after, 0, 0, width, height);
+  beforeContext.drawImage(before, 0, 0);
+  afterContext.drawImage(after, 0, 0);
 
   const a = beforeContext.getImageData(0, 0, width, height).data;
   const b = afterContext.getImageData(0, 0, width, height).data;
