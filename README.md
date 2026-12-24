@@ -10,7 +10,7 @@ A privacy-focused visual regression testing tool for comparing website screensho
 - **Sensitivity control** to tune pixel-difference detection.
 - **Comparison statistics** including changed pixels, difference percentage, and average color distance.
 - **Export** the generated heatmap as a PNG.
-- **Local processing** — screenshots are decoded and compared in the browser. No image uploads, account, API key, or database required.
+- **Broad image format support** — browser-native formats such as PNG, JPEG, WEBP, GIF, BMP, SVG, AVIF, and ICO, plus HEIC/HEIF and TIFF conversion. Animated images are compared as a still frame.\n- **Local processing** — images are decoded and compared in the browser. No image uploads, account, API key, or database required.
 
 ## Getting started
 
@@ -34,7 +34,7 @@ You can deploy this repository to Vercel with the default Next.js settings. No e
 
 ## How it works
 
-FrameCheck draws both screenshots to an HTML Canvas at a shared comparison size, calculates per-pixel RGB distance, and creates a heatmap from pixels that exceed the selected sensitivity threshold. All image processing happens client-side.
+FrameCheck decodes supported images locally, converts HEIC/HEIF and TIFF files to PNG in the browser, then draws both images to an HTML Canvas at a shared comparison size. It calculates per-pixel RGB distance and creates a heatmap from pixels that exceed the selected sensitivity threshold. Animated formats are compared using the browser-decoded frame. Camera RAW and other specialist formats are not guaranteed; support depends on the browser decoder.
 
 ## Privacy
 
