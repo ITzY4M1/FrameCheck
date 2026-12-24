@@ -4,7 +4,7 @@ import {
   ArrowDownToLine,
   ArrowLeftRight,
   Check,
-  CircleHelp,
+  Copy,
   FileImage,
   Github,
   Image as ImageIcon,
@@ -53,7 +53,7 @@ function UploadCard({
 
   const acceptFile = (candidate?: File) => {
     if (!candidate) return;
-    if (candidate.name !== "__clear__" && !candidate.type.startsWith("image/")) return;
+    if (candidate.name !== "__clear__" && !["image/png", "image/jpeg", "image/webp"].includes(candidate.type)) return;
     onFile(candidate);
   };
 
@@ -339,7 +339,7 @@ export default function Home() {
               <Github size={17} />
             </a>
             <button className="topbar-help" type="button" onClick={shareProject} title="Copy page link">
-              {copied ? <Check size={16} /> : <CircleHelp size={16} />}
+              {copied ? <Check size={16} /> : <Copy size={16} />}
               <span>{copied ? "Copied" : "Copy link"}</span>
             </button>
           </div>
