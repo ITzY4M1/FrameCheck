@@ -2,8 +2,6 @@
 
 A privacy-focused visual regression testing tool for comparing website screenshots, detecting UI changes, and generating difference heatmaps — entirely in your browser.
 
-![FrameCheck](https://placehold.co/1200x630/0b0b12/a78bfa?text=FrameCheck)
-
 ## Features
 
 - **Before / After comparison** with an interactive drag slider.
