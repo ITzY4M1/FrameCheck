@@ -21,7 +21,8 @@ import {
   Upload,
   X,
 } from "lucide-react";
-import { ChangeEvent, DragEvent, useEffect, useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import type { ChangeEvent, DragEvent, ReactNode } from "react";
 import { createImageDiff, type DiffStats } from "@/lib/image-diff";
 
 type ViewMode = "slider" | "overlay" | "diff";
@@ -134,7 +135,7 @@ function StatCard({
   label: string;
   value: string;
   detail: string;
-  icon: React.ReactNode;
+  icon: ReactNode;
 }) {
   return (
     <div className="stat-card">
