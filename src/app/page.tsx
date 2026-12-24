@@ -81,7 +81,7 @@ function UploadCard({
         ref={inputRef}
         className="sr-only"
         type="file"
-        accept="image/png,image/jpeg,image/webp,image/gif"
+        accept="image/png,image/jpeg,image/webp"
         onChange={onChange}
       />
       {preview ? (
@@ -293,14 +293,14 @@ export default function Home() {
           </button>
           <button className="nav-item" type="button" onClick={reset}>
             <RefreshCw size={16} /> <span>New comparison</span>
-            <kbd>⌘ N</kbd>
+            
           </button>
         </div>
 
         <div className="sidebar-section sidebar-tools">
           <div className="sidebar-label">TOOLS</div>
           <button className="nav-item" type="button" onClick={() => setMode("slider")}>
-            <ArrowLeftRight size={16} /> <span>Side-by-side</span>
+            <ArrowLeftRight size={16} /> <span>Slider compare</span>
           </button>
           <button className="nav-item" type="button" onClick={() => setMode("overlay")}>
             <Layers2 size={16} /> <span>Overlay view</span>
@@ -339,7 +339,7 @@ export default function Home() {
             </a>
             <button className="topbar-help" type="button" onClick={shareProject} title="Copy page link">
               {copied ? <Check size={16} /> : <CircleHelp size={16} />}
-              <span>{copied ? "Copied" : "Share"}</span>
+              <span>{copied ? "Copied" : "Copy link"}</span>
             </button>
           </div>
         </header>
