@@ -24,6 +24,7 @@ import {
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { ChangeEvent, DragEvent, ReactNode } from "react";
 import { createImageDiff, type DiffStats } from "@/lib/image-diff";
+import { prepareImageFile } from "@/lib/image-loader";
 
 type ViewMode = "slider" | "overlay" | "diff";
 type ImageSide = "before" | "after";
@@ -53,7 +54,7 @@ function UploadCard({
 
   const acceptFile = (candidate?: File) => {
     if (!candidate) return;
-    if (candidate.name !== "__clear__" && !["image/png", "image/jpeg", "image/webp"].includes(candidate.type)) return;
+    if (candidate.name !== "__clear__" && !candidate.type.startsWith("image/") && !/\.(heic|heif|tif|tiff)$/i.test(candidate.name)) return;
     onFile(candidate);
   };
 
@@ -82,7 +83,7 @@ function UploadCard({
         ref={inputRef}
         className="sr-only"
         type="file"
-        accept="image/png,image/jpeg,image/webp"
+        accept="image/*,.heic,.heif,.tif,.tiff"
         onChange={onChange}
       />
       {preview ? (
@@ -114,7 +115,7 @@ function UploadCard({
           </span>
           <span className="upload-title">Drop {side} image here</span>
           <span className="upload-subtitle">or <strong>browse files</strong></span>
-          <span className="upload-formats">PNG, JPG, WEBP · up to 20 MB</span>
+          <span className="upload-formats">Most image formats · up to 20 MB</span>
         </button>
       )}
       {preview && (
@@ -211,7 +212,7 @@ export default function Home() {
     [stats],
   );
 
-  const updateImage = (side: ImageSide, file: File) => {
+  const updateImage = async (side: ImageSide, file: File) => {
     if (file.name === "__clear__") {
       if (side === "before") {
         if (beforeUrl) URL.revokeObjectURL(beforeUrl);
@@ -243,7 +244,7 @@ export default function Home() {
     setError(null);
   };
 
-  const handleFile = (side: ImageSide) => (file: File) => updateImage(side, file);
+  const handleFile = (side: ImageSide) => (file: File) => { void updateImage(side, file); };
 
   const downloadHeatmap = () => {
     if (!diffUrl) return;
