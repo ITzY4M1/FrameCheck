@@ -167,13 +167,6 @@ export default function Home() {
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
-    return () => {
-      if (beforeUrl) URL.revokeObjectURL(beforeUrl);
-      if (afterUrl) URL.revokeObjectURL(afterUrl);
-    };
-  }, [beforeUrl, afterUrl]);
-
-  useEffect(() => {
     if (!beforeUrl || !afterUrl) {
       setProcessing(false);
       setDiffUrl(null);
