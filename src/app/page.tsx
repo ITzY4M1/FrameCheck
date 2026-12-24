@@ -4,7 +4,6 @@ import {
   ArrowDownToLine,
   ArrowLeftRight,
   Check,
-  ChevronDown,
   CircleHelp,
   FileImage,
   Github,
@@ -53,7 +52,7 @@ function UploadCard({
 
   const acceptFile = (candidate?: File) => {
     if (!candidate) return;
-    if (!candidate.type.startsWith("image/")) return;
+    if (candidate.name !== "__clear__" && !candidate.type.startsWith("image/")) return;
     onFile(candidate);
   };
 
@@ -174,6 +173,7 @@ export default function Home() {
 
   useEffect(() => {
     if (!beforeUrl || !afterUrl) {
+      setProcessing(false);
       setDiffUrl(null);
       setStats(null);
       return;
