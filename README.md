@@ -50,3 +50,4 @@ Images are processed locally in the user's browser. FrameCheck does not send scr
 ## License
 
 MIT
+https://frame-check-nine.vercel.app/
